@@ -5,6 +5,14 @@
 - [x] Verify profiles locally and include a modem test inside the ARM filesystem.
 - [x] Configure GitHub Actions to export a compressed image and checksum.
 
+## Export regression
+
+The [first run](https://github.com/shaposhnikoff/digipi/actions/runs/51375572469)
+decoded one packet and produced the XZ file. The checksum step could not
+find the metadata. The file listing confirmed a date prefix on the JSON
+alone. The offline filename check reproduced the mismatch. Setting both
+pi-gen filename variables from one value makes the check pass.
+
 ## Hardware acceptance
 
 - [ ] Boot the image and complete first-user setup on a Raspberry Pi.

@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# pi-gen names .os.json from IMG_FILENAME and .img.xz from ARCHIVE_FILENAME.
+# shellcheck source=/dev/null
+source stage/config
+if [[ ${IMG_FILENAME:-} != digipi || ${ARCHIVE_FILENAME:-} != digipi ]]; then
+  echo 'Expected digipi-lite.os.json and digipi-lite.img.xz with matching basenames' >&2
+  exit 1
+fi
+
 mkdir -p build
 tmp=$(mktemp -d "$PWD/build/test.XXXXXXXX")
 cat > "$tmp/tnc" <<'TEMPLATE'
