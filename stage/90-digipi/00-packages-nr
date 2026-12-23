@@ -1,0 +1,11 @@
+alsa-utils
+direwolf
+libhamlib-utils
+ax25-tools
+ax25-apps
+pat
+gpsd
+gpsd-clients
+bluez
+socat
+avahi-daemon
